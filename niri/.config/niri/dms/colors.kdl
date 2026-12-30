@@ -33,7 +33,7 @@ layout {
 
 recent-windows {
     highlight {
-        active-color   "#3d4279"
+        active-color   "#3e4278"
         urgent-color   "#ffb4ab"
     }
 }

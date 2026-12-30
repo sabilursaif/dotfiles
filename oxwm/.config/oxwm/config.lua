@@ -50,7 +50,7 @@ local colors = {
 local tags = { "", "", "󰝰", "󰎄", "󰍳", "󰙯", "", "", "󱓧" } -- Example of nerd font icon tags
 
 -- Font for the status bar (use "fc-list" to see available fonts)
-local bar_font = "JetBrainsMono Nerd Font:style=Bold:size=10"
+local bar_font = "JetBrainsMono Nerd Font:style=Bold:size=11"
 
 -- Define your blocks
 -- Similar to widgets in qtile, or dwmblocks
@@ -137,7 +137,7 @@ oxwm.set_layout_symbol("tabbed", "[=]")
 -- Width in pixels
 oxwm.border.set_width(2)
 -- Color of focused window border
-oxwm.border.set_focused_color(colors.blue)
+oxwm.border.set_focused_color(colors.cyan)
 -- Color of unfocused window borders
 oxwm.border.set_unfocused_color(colors.black)
 
@@ -146,7 +146,7 @@ oxwm.border.set_unfocused_color(colors.black)
 oxwm.set_floating_position("center")
 
 -- Smart Enabled = No border if 1 window
-oxwm.gaps.set_smart(false)
+oxwm.gaps.set_smart(true)
 -- Inner gaps (horizontal, vertical) in pixels
 oxwm.gaps.set_inner(5, 5)
 -- Outer gaps (horizontal, vertical) in pixels
@@ -166,6 +166,7 @@ oxwm.gaps.set_outer(5, 5)
 
 -- Examples (uncomment to use):
 oxwm.rule.add({ instance = "gimp", floating = true })
+oxwm.rule.add({ instance = "brave-origin", tag = 2 })
 -- oxwm.rule.add({ class = "Alacritty", tag = 9, focus = true })
 -- oxwm.rule.add({ class = "firefox", title = "Library", floating = true })
 -- oxwm.rule.add({ class = "firefox", tag = 2 })
@@ -216,7 +217,7 @@ oxwm.bar.set_scheme_urgent(colors.red, colors.bg, colors.red)
 
 oxwm.key.bind({ modkey }, "Return", oxwm.spawn_terminal())
 -- Launch Dmenu
-oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run -l 6" }))
+oxwm.key.bind({ modkey }, "D", oxwm.spawn({ "sh", "-c", "dmenu_run -l 6 -p Apps:" }))
 -- Copy screenshot to clipboard
 oxwm.key.bind(
 	{ modkey },
@@ -365,7 +366,9 @@ oxwm.key.chord({
 -- Uncomment and modify these examples, or add your own
 
 -- oxwm.autostart("picom")
--- oxwm.autostart("xwallpaper --zoom /home/sr/Pictures/wallpapers/Wet-Road.jpg")
-oxwm.autostart("xwallpaper --zoom /home/sr/Pictures/wallpapers/cabin.png")
-oxwm.autostart("setxkbmap -option caps:escape_shifted_capslock &")
+oxwm.autostart("xwallpaper --zoom /home/sr/Pictures/wallpapers/Wet-Road.jpg")
+-- oxwm.autostart("xwallpaper --zoom /home/sr/Pictures/wallpapers/cabin.png")
 -- oxwm.autostart("nm-applet")
+oxwm.autostart("setxkbmap -option caps:escape_shiftedcaps_both")
+oxwm.autostart("dunst &")
+oxwm.autostart("clipmenud")

@@ -50,7 +50,7 @@ gestures {
 input {
     keyboard {
         xkb {
-          options "caps:escape_shifted_capslock"
+            options "caps:escape_shifted_capslock"
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).
 
@@ -64,7 +64,7 @@ input {
         }
 
         // Enable numlock on startup, omitting this setting disables it.
-        numlock
+        // numlock
     }
 
     // Next sections include libinput settings.

@@ -24,11 +24,11 @@ setopt hist_ignore_space
 #text editor of choice
 export EDITOR="nvim"
 
-#manpager
-export MANPAGER="nvim"
-
 #Bindkey
 bindkey -e
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+
 #zoxide setup
 eval "$(zoxide init zsh)"
 
@@ -74,3 +74,6 @@ source ~/.zsh_plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+ytdl() {
+    yt-dlp -f "bv*[height<=360]+ba[acodec^=opus][abr<=64]/b[height<=360]" "$1"
+}
